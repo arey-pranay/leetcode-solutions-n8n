@@ -22,7 +22,7 @@ class Solution {
                     // and then go on and traverse left
                     // you'll encounter the newly created link, where node.right = root
                     // at that time you need to realize that you have completed the left subtree, print root and go right
-        // beautiful: O(1) space, though O(n^2) time. But we are making arr here, insted of printing, so O(n) space, lol
+        // beautiful: O(1) space, though O(n^2) time
         ArrayList<Integer> arr = new ArrayList<>();
         TreeNode prev = null;
         while(root != null){
@@ -35,11 +35,12 @@ class Solution {
                     root = root.left;
                 } else { // prev.right = root then right is already connected to root, so go up now. left subtree done
                     arr.add(root.val);
-                    root = prev.right;
                     root = root.right;
+                    prev.right = null;
                 }
             }
         }
+        
         return arr; 
     }
 }
