@@ -24,19 +24,19 @@ class Solution {
                     // at that time you need to realize that you have completed the left subtree, print root and go right
         // beautiful: O(1) space, though O(n^2) time
         ArrayList<Integer> arr = new ArrayList<>();
-        TreeNode prev = null;
+        TreeNode inPre = null;
         while(root != null){
             if(root.left==null) {arr.add(root.val); root = root.right;}
             else {
-                prev = root.left;
-                while(prev.right != null && prev.right != root) prev = prev.right;
-                if(prev.right == null){ // found the rightmost child for the first time, let's connect it to root
-                    prev.right = root;
+                inPre = root.left;
+                while(inPre.right != null && inPre.right != root) inPre = inPre.right;
+                if(inPre.right == null){ // found the rightmost child for the first time, let's connect it to root
+                    inPre.right = root;
                     root = root.left;
-                } else { // prev.right = root then right is already connected to root, so go up now. left subtree done
+                } else { // inPre.right = root then right is already connected to root
                     arr.add(root.val);
-                    root = root.right;
-                    prev.right = null;
+                    root = root.right; // cycle (thread) tod do, left subtree done, add value, move right, and restore old structure
+                    inPre.right = null;
                 }
             }
         }
